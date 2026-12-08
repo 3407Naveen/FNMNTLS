@@ -19,7 +19,7 @@ const ZoomPortal = dynamic(() => import('@/sections/ZoomPortal'), {
     <div
       style={{
         height: '100vh',
-        background: '#0A0A0A',
+        background: '#1F1F1F',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -29,8 +29,8 @@ const ZoomPortal = dynamic(() => import('@/sections/ZoomPortal'), {
         style={{
           width: 32,
           height: 32,
-          border: '2px solid #222',
-          borderTopColor: '#C0C0C0',
+          border: '2px solid rgba(255,255,255,0.2)',
+          borderTopColor: '#FFFFFF',
           borderRadius: '50%',
           animation: 'spin 0.8s linear infinite',
         }}

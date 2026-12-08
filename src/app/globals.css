@@ -7,20 +7,24 @@
 
 /* ── CUSTOM PROPERTIES ─────────────────────── */
 :root {
-  /* Colors */
-  --color-bg: #0A0A0A;
-  --color-bg-elevated: #111111;
-  --color-bg-card: #161616;
-  --color-surface: #1A1A1A;
-  --color-border: #222222;
-  --color-border-hover: #333333;
-  --color-silver: #C0C0C0;
-  --color-silver-light: #D4D4D4;
-  --color-white: #F5F5F5;
+  /* Official Brand Colors — Strict 3-Color System */
+  --color-charcoal: #1F1F1F;
+  --color-blue: #0103AD;
+  --color-white: #FFFFFF;
+
+  /* Semantic Mappings */
+  --color-bg: #1F1F1F;
+  --color-bg-elevated: #1F1F1F;
+  --color-bg-card: #1F1F1F;
+  --color-surface: #1F1F1F;
+  --color-border: rgba(255, 255, 255, 0.16);
+  --color-border-hover: #FFFFFF;
+  --color-silver: #FFFFFF;
+  --color-silver-light: #FFFFFF;
   --color-white-pure: #FFFFFF;
-  --color-muted: #888888;
-  --color-muted-dim: #555555;
-  --color-accent: #E8E8E8;
+  --color-muted: rgba(255, 255, 255, 0.72);
+  --color-muted-dim: rgba(255, 255, 255, 0.45);
+  --color-accent: #0103AD;
 
   /* Typography */
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -707,19 +711,33 @@ ul, ol {
 .horizontal-slider-wrapper {
   position: relative;
   overflow: hidden;
+  width: 100%;
+  background: var(--color-charcoal);
+}
+
+.horizontal-bg-charcoal {
+  position: absolute;
+  inset: 0;
+  background: var(--color-charcoal);
+  z-index: 1;
 }
 
 .horizontal-slider-track {
+  position: relative;
+  z-index: 2;
   display: flex;
+  flex-wrap: nowrap;
+  height: 100vh;
+  overflow: visible;
   will-change: transform;
 }
 
 .horizontal-slide {
-  flex: 0 0 85vw;
-  max-width: 900px;
-  height: 55vh;
-  min-height: 400px;
-  padding: 0 1rem;
+  width: 100vw;
+  height: 100%;
+  flex-shrink: 0;
+  flex-grow: 0;
+  padding: 6rem 4vw;
   position: relative;
 }
 
@@ -727,16 +745,56 @@ ul, ol {
   width: 100%;
   height: 100%;
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow: visible;
   position: relative;
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.horizontal-vertical-text {
+  position: absolute;
+  top: 50%;
+  right: 2.5vw;
+  transform: translateY(-50%);
+  z-index: 3;
+  pointer-events: none;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  display: flex;
+  gap: 2rem;
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 767px) {
+  .horizontal-slider-track {
+    flex-direction: column;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .horizontal-slide {
+    width: 100% !important;
+    height: auto;
+    min-height: 60vh;
+    padding: 2rem 1.25rem;
+  }
+
+  .horizontal-vertical-text {
+    display: none;
+  }
 }
 
 .horizontal-slide-visual {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--color-surface), var(--color-bg-card));
+  background: var(--color-charcoal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -746,7 +804,7 @@ ul, ol {
   font-family: var(--font-display);
   font-size: clamp(6rem, 15vw, 14rem);
   font-weight: 800;
-  color: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.16);
   line-height: 1;
   user-select: none;
 }
@@ -757,7 +815,8 @@ ul, ol {
   left: 0;
   right: 0;
   padding: var(--space-lg);
-  background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent);
+  background: rgba(31, 31, 31, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .horizontal-slide-caption p {
@@ -1395,4 +1454,275 @@ ul, ol {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* ═══════════════════════════════════════════════
+   FNMNTLS — 3-COLOR BRAND SYSTEM & SECTION THEMES
+   Charcoal (#1F1F1F) | Deep Royal Blue (#0103AD) | Pure White (#FFFFFF)
+   ═══════════════════════════════════════════════ */
+
+/* ── SECTION COLOR ALTERNATION ──────────────── */
+.hero {
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at 50% 40%,
+    #0103AD 0%,
+    #080B46 52%,
+    #1F1F1F 100%
+  ) !important;
+  color: #FFFFFF !important;
+}
+
+.hero .eyebrow,
+.hero .headline-lg,
+.hero h1,
+.hero .hero-sub {
+  color: #FFFFFF !important;
+}
+
+.nav-link {
+  color: #FFFFFF !important;
+}
+
+.nav-link:hover {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.hero .btn-primary {
+  background-color: var(--color-blue) !important;
+  color: var(--color-white) !important;
+  border-color: var(--color-blue) !important;
+}
+
+.hero .btn-secondary {
+  color: var(--color-blue) !important;
+  border-color: var(--color-blue) !important;
+}
+
+.about,
+#about {
+  background-color: var(--color-white) !important;
+  color: var(--color-charcoal) !important;
+  --color-border: rgba(31, 31, 31, 0.16);
+  --color-muted: rgba(31, 31, 31, 0.72);
+  --color-muted-dim: rgba(31, 31, 31, 0.48);
+}
+
+.services,
+#services {
+  background-color: var(--color-blue) !important;
+  color: var(--color-white) !important;
+  --color-border: rgba(255, 255, 255, 0.22);
+  --color-muted: rgba(255, 255, 255, 0.78);
+  --color-muted-dim: rgba(255, 255, 255, 0.52);
+}
+
+.process,
+#process {
+  background-color: var(--color-charcoal) !important;
+  color: var(--color-white) !important;
+}
+
+.work,
+#work {
+  background-color: var(--color-white) !important;
+  color: var(--color-charcoal) !important;
+  --color-border: rgba(31, 31, 31, 0.16);
+  --color-muted: rgba(31, 31, 31, 0.72);
+  --color-muted-dim: rgba(31, 31, 31, 0.48);
+}
+
+.why,
+#why {
+  background-color: var(--color-blue) !important;
+  color: var(--color-white) !important;
+  --color-border: rgba(255, 255, 255, 0.22);
+  --color-muted: rgba(255, 255, 255, 0.78);
+  --color-muted-dim: rgba(255, 255, 255, 0.52);
+}
+
+.testimonials,
+#testimonials {
+  background-color: var(--color-charcoal) !important;
+  color: var(--color-white) !important;
+}
+
+.team,
+#team {
+  background-color: var(--color-white) !important;
+  color: var(--color-charcoal) !important;
+  --color-border: rgba(31, 31, 31, 0.16);
+  --color-muted: rgba(31, 31, 31, 0.72);
+  --color-muted-dim: rgba(31, 31, 31, 0.48);
+}
+
+.contact,
+#contact {
+  background-color: var(--color-blue) !important;
+  color: var(--color-white) !important;
+  --color-border: rgba(255, 255, 255, 0.24);
+  --color-muted: rgba(255, 255, 255, 0.8);
+  --color-muted-dim: rgba(255, 255, 255, 0.55);
+}
+
+.footer {
+  background-color: var(--color-charcoal) !important;
+  color: var(--color-white) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ── WHITE SECTION TYPOGRAPHY & BORDERS ─────── */
+#about h1, #about h2, #about h3, #about h4,
+#work h1, #work h2, #work h3, #work h4,
+#team h1, #team h2, #team h3, #team h4 {
+  color: var(--color-charcoal);
+}
+
+#about .section-label,
+#work .section-label,
+#team .section-label {
+  color: var(--color-blue);
+  font-weight: 600;
+}
+
+/* ── CINEMATIC B&W PHOTOGRAPHY ──────────────── */
+.work-card-img,
+.team-card-img,
+.about-img,
+.mask-img img {
+  filter: grayscale(100%) contrast(1.08);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+.work-card:hover .work-card-img,
+.team-card:hover .team-card-img {
+  transform: scale(1.03);
+  filter: grayscale(100%) contrast(1.15);
+}
+
+/* ── BUTTONS — STRICT 3-COLOR SYSTEM ────────── */
+.btn-primary {
+  background-color: var(--color-white) !important;
+  color: var(--color-charcoal) !important;
+  border: 1px solid var(--color-white) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-blue) !important;
+  color: var(--color-white) !important;
+  border-color: var(--color-white) !important;
+}
+
+.btn-secondary {
+  background-color: transparent !important;
+  color: var(--color-white) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-white) !important;
+  color: var(--color-charcoal) !important;
+  border-color: var(--color-white) !important;
+}
+
+/* Buttons inside White Sections -> Deep Royal Blue */
+#about .btn-primary,
+#work .btn-primary,
+#team .btn-primary {
+  background-color: var(--color-blue) !important;
+  color: var(--color-white) !important;
+  border: 1px solid var(--color-blue) !important;
+}
+
+#about .btn-primary:hover,
+#work .btn-primary:hover,
+#team .btn-primary:hover {
+  background-color: var(--color-charcoal) !important;
+  color: var(--color-white) !important;
+  border-color: var(--color-charcoal) !important;
+}
+
+#about .btn-secondary,
+#work .btn-secondary,
+#team .btn-secondary {
+  color: var(--color-blue) !important;
+  border: 1px solid var(--color-blue) !important;
+}
+
+#about .btn-secondary:hover,
+#work .btn-secondary:hover,
+#team .btn-secondary:hover {
+  background-color: var(--color-blue) !important;
+  color: var(--color-white) !important;
+}
+
+/* ── LOGO-INSPIRED 4-POINT STAR & DIVIDERS ──── */
+.brand-sparkle {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  color: var(--color-blue);
+  vertical-align: middle;
+}
+
+#services .brand-sparkle,
+#why .brand-sparkle,
+#contact .brand-sparkle,
+.hero .brand-sparkle,
+#process .brand-sparkle,
+#testimonials .brand-sparkle,
+.footer .brand-sparkle {
+  color: var(--color-white);
+}
+
+/* ── WHITE SECTION TEXT VISIBILITY FIX ─────── */
+#about,
+#work,
+#team {
+  color: var(--color-charcoal) !important;
+}
+
+#about p,
+#about span:not(.btn *),
+#about li,
+#about a:not(.btn),
+#about .body-lg,
+#about .body-md,
+#about .stat-number,
+#about .stat-label,
+#work p,
+#work span:not(.btn *),
+#work li,
+#work a:not(.btn),
+#work .work-card-title,
+#work .work-card-industry,
+#work .work-card-desc,
+#work .work-card-tag,
+#team p,
+#team span:not(.btn *),
+#team li,
+#team a:not(.btn),
+#team .team-card-name,
+#team .team-card-role,
+#team .team-role,
+#team .team-specialty {
+  color: var(--color-charcoal) !important;
+}
+
+/* Keep text inside dark-overlay work cards crisp Pure White */
+#work .work-card-content h3,
+#work .work-card-content .work-card-client,
+#work .work-card-content .work-card-industry,
+#work .work-card-content .work-card-result,
+#work .work-card-content .work-tag,
+#work .work-card-content span {
+  color: var(--color-white) !important;
+}
+
+#about .work-card,
+#work .work-card,
+#team .team-card {
+  background-color: var(--color-white) !important;
+  border-color: rgba(31, 31, 31, 0.16) !important;
 }

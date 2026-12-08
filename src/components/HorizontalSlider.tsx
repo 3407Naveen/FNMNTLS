@@ -21,57 +21,66 @@ export default function HorizontalSlider({ slides }: HorizontalSliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!wrapperRef.current || !trackRef.current) return;
+    if (!wrapperRef.current || !trackRef.current || slides.length === 0) return;
 
     const track = trackRef.current;
-    
-    const ctx = gsap.context(() => {
-      const getScrollAmount = () => -(track.scrollWidth - window.innerWidth);
-      
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 768px)', () => {
+      const getScrollDistance = () => (slides.length - 1) * window.innerWidth;
+
       const tween = gsap.to(track, {
-        x: getScrollAmount,
-        ease: 'none'
+        x: () => -getScrollDistance(),
+        ease: 'none',
       });
 
       ScrollTrigger.create({
         trigger: wrapperRef.current,
         start: 'top top',
-        end: () => `+=${track.scrollWidth - window.innerWidth}`,
+        end: () => '+=' + getScrollDistance(),
         pin: true,
+        pinSpacing: true,
         animation: tween,
         scrub: 1,
-        invalidateOnRefresh: true
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
       });
-    }, wrapperRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [slides]);
 
   return (
-    <div ref={wrapperRef} className="horizontal-slider-wrapper" style={{ overflow: 'hidden' }}>
-      <div 
-        ref={trackRef} 
-        className="horizontal-slider-track" 
-        style={{ display: 'flex', width: `${slides.length * 85}vw`, height: '100vh' }}
+    <div ref={wrapperRef} className="horizontal-slider-wrapper">
+      {/* Layer 1: Charcoal Background (z-index: 1) */}
+      <div className="horizontal-bg-charcoal" aria-hidden="true" />
+
+      {/* Layer 2: Horizontal Track + Panels (z-index: 2) */}
+      <div
+        ref={trackRef}
+        className="horizontal-slider-track"
+        style={{ width: `${slides.length * 100}vw` }}
       >
         {slides.map((slide, index) => {
           const num = (index + 1).toString().padStart(2, '0');
           return (
-            <div key={index} className="horizontal-slide" style={{ width: '85vw', height: '100%', flexShrink: 0, position: 'relative' }}>
-              <div className="horizontal-slide-inner" style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <div className="horizontal-slide-number" style={{ position: 'absolute', opacity: 0.1, fontSize: '20vw', fontWeight: 'bold', zIndex: 0 }}>
-                  {num}
-                </div>
-                <div className="horizontal-slide-visual" style={{ width: '60%', height: '60%', background: '#333', zIndex: 1 }}>
-                  {/* Visual content placeholder */}
-                </div>
-                <div className="horizontal-slide-caption" style={{ position: 'absolute', bottom: '10%', left: '10%', zIndex: 2 }}>
-                  {slide.caption}
+            <div key={index} className="horizontal-slide">
+              <div className="horizontal-slide-inner">
+                <div className="horizontal-slide-number">{num}</div>
+                <div className="horizontal-slide-caption">
+                  <p>{slide.caption}</p>
                 </div>
               </div>
             </div>
           );
         })}
+      </div>
+
+      {/* Layer 3: Sibling Vertical Text Animation (z-index: 3) */}
+      <div className="horizontal-vertical-text" aria-hidden="true">
+        <span>FNMNTLS</span>
+        <span>CREATIVE</span>
+        <span>MOVEMENT</span>
       </div>
     </div>
   );
